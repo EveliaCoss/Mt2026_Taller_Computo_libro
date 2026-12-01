@@ -33,7 +33,7 @@ def _mostrar_en_libro(self, *args, **kwargs):
 go.Figure.show = _mostrar_en_libro
 ```
 
-> **Fecha:** 26 de noviembre, 2026
+> **Fecha:** 01 de diciembre, 2026
 
 Mover, girar, agrandar o reflejar una figura son **transformaciones geométricas**. Aparecen en geometría analítica (rotación y traslación de ejes), en álgebra lineal, en gráficas por computadora y en videojuegos. En este capítulo las representaremos con **matrices de NumPy** y visualizaremos su efecto con Matplotlib.
 
@@ -69,6 +69,8 @@ Las tres primeras conservan las distancias, por eso se llaman **isometrías** (m
 
 Para transformar una figura con NumPy, guardamos sus vértices como **columnas** de una matriz de $2 \times n$: la primera fila tiene las coordenadas $x$ y la segunda las coordenadas $y$.
 
+![](figures/python_triangulo_matriz.png){fig-align="center"}
+
 ```{python}
 # Triángulo con vértices (0, 0), (2, 0) y (1, 2)
 triangulo = np.array([[0, 2, 1],     # coordenadas x
@@ -100,7 +102,44 @@ dibujar(ax, triangulo, color="tab:blue")
 plt.show()
 ```
 
-`np.hstack()` pega matrices **horizontalmente** (agrega columnas) y `figura[:, :1]` es la primera columna: así el polígono queda cerrado.
+::: {.callout-note icon="false"}
+## 🔍 ¿Qué hace cada línea de `plano()` y `dibujar()`?
+
+**El parámetro `ax`.** Es la gráfica que nos devuelve `plt.subplots()` (lo veremos a detalle en [varias gráficas en una figura](python_visualizacion_plotly.qmd)). Las funciones reciben `ax` en lugar de usar `plt.` para poder dibujar en **cualquier** gráfica, por ejemplo en `axs[0]` y `axs[1]` de una figura con dos paneles.
+
+**`plano(ax, limite=4)`** convierte la gráfica en un plano cartesiano:
+
+| Línea | ¿Qué hace? |
+|----|----|
+| `ax.axhline(0, ...)` | Dibuja una recta **horizontal** en $y = 0$: el eje $x$. |
+| `ax.axvline(0, ...)` | Dibuja una recta **vertical** en $x = 0$: el eje $y$. |
+| `ax.set_xlim(-limite, limite)` | Muestra $x$ de $-4$ a $4$ (o el `limite` que le pasemos). |
+| `ax.set_ylim(-limite, limite)` | Lo mismo para $y$. |
+| `ax.set_aspect("equal")` | Una unidad en $x$ mide lo mismo que una unidad en $y$. Sin esto, un cuadrado se vería como rectángulo y una rotación parecería deformar la figura. |
+| `ax.grid(True, alpha=0.3)` | Agrega una cuadrícula tenue (`alpha` es la transparencia, de 0 a 1). |
+
+**`dibujar(ax, figura, **opciones)`** dibuja el polígono en tres pasos:
+
+1. **Cerrar la figura.** `ax.plot()` une los puntos en orden, pero no regresa al primero: el triángulo quedaría sin su último lado. Por eso copiamos el primer vértice al final con `np.hstack()`, que pega matrices **horizontalmente** (agrega columnas).
+2. **Rellenar.** `ax.fill(x, y)` pinta el interior; `cerrada[0]` es la fila de las $x$ y `cerrada[1]` la de las $y$.
+3. **Dibujar el contorno.** `ax.plot(x, y)` traza los lados.
+
+¿Por qué `figura[:, :1]` y no `figura[:, 0]`? Las dos toman la primera columna, pero `[:, 0]` la devuelve como vector y `[:, :1]` como **matriz de una columna**, que es lo que `np.hstack()` necesita para pegarla:
+
+```{python}
+print(triangulo[:, 0].shape)    # (2,): vector
+print(triangulo[:, :1].shape)   # (2, 1): matriz de 2 × 1
+print(np.hstack([triangulo, triangulo[:, :1]]))   # 4 columnas: la última repite la primera
+```
+
+**¿Qué es `**opciones`?** Recoge todos los argumentos **con nombre** que le pasemos a `dibujar()` y los guarda en un diccionario. Con `dibujar(ax, triangulo, color="tab:blue")`, dentro de la función `opciones` vale `{"color": "tab:blue"}`, y al escribir `**opciones` en `ax.fill()` y `ax.plot()` se lo reenviamos a ambos. Así el relleno y el contorno siempre tienen el mismo color, y podemos agregar otros estilos sin cambiar la función:
+
+``` python
+dibujar(ax, triangulo, color="tab:red", linestyle="--")   # contorno rojo punteado
+```
+
+No le pases `alpha` a `dibujar()`: `ax.fill()` ya recibe `alpha=0.3` y Python marcaría error por recibir el mismo argumento dos veces.
+:::
 
 ## Transformaciones lineales: una matriz de $2 \times 2$
 
@@ -118,6 +157,8 @@ Y como los puntos de nuestra figura son las columnas de una matriz, **una sola m
 | Reflexión en el eje $y$ | $\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$ | $(x, y) \to (-x, y)$ |
 | Reflexión en la recta $y = x$ | $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ | $(x, y) \to (y, x)$ |
 | Cizalla horizontal | $\begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$ | $(x, y) \to (x + ky, y)$ |
+
+![](figures/python_transformaciones_lineales.png){fig-align="center"}
 
 ```{python}
 def rotacion(theta):
@@ -145,6 +186,131 @@ plt.show()
 
 En azul está la figura original y en rojo su imagen.
 
+### Práctica: de la fórmula al código
+
+Recorramos todo el proceso, del papel a NumPy, con **otro** triángulo: el de vértices $(1, 1)$, $(3, 1)$ y $(1, 3)$.
+
+**Paso 1. La matriz del triángulo.** Cada vértice es una **columna**: la primera fila tiene las $x$ y la segunda las $y$.
+
+$$
+T = \begin{pmatrix} 1 & 3 & 1 \\ 1 & 1 & 3 \end{pmatrix}
+$$
+
+```{python}
+T = np.array([[1, 3, 1],     # coordenadas x
+              [1, 1, 3]])    # coordenadas y
+```
+
+**Paso 2. Sustituir en las fórmulas de la tabla.** Escalamiento con $s_x = 2$ y $s_y = 0.5$, rotación de $90^\circ$ (con $\cos 90^\circ = 0$ y $\sin 90^\circ = 1$), reflexiones en el eje $y$ y en la recta $y = x$, y cizalla con $k = 1$:
+
+$$
+S = \begin{pmatrix} 2 & 0 \\ 0 & 0.5 \end{pmatrix}, \qquad
+R = \begin{pmatrix} \cos 90^\circ & -\sin 90^\circ \\ \sin 90^\circ & \cos 90^\circ \end{pmatrix}
+  = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
+$$
+
+$$
+F_y = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}, \qquad
+F_d = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+C = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}
+$$
+
+En NumPy las matrices se escriben **fila por fila**, igual que en papel:
+
+```{python}
+S = np.array([[2, 0], [0, 0.5]])     # Escalamiento
+R = np.array([[0, -1], [1, 0]])      # Rotación de 90°
+Fy = np.array([[-1, 0], [0, 1]])     # Reflexión en el eje y
+Fd = np.array([[0, 1], [1, 0]])      # Reflexión en la recta y = x
+C = np.array([[1, 1], [0, 1]])       # Cizalla, k = 1
+```
+
+La rotación también se puede obtener con la función `rotacion()` que definimos arriba, pasándole el ángulo en radianes. Comparemos las dos formas:
+
+```{python}
+R_funcion = rotacion(np.radians(90))   # Con la función
+print(R)                               # A mano
+print(R_funcion)
+```
+
+¡No son idénticas! La función da `6.123234e-17` (es decir, $6.12 \times 10^{-17}$) en lugar de $0$. La computadora guarda $\pi$ con un número finito de decimales, así que `np.radians(90)` no es exactamente $\pi/2$ y su coseno sale **casi** cero. A esto se le llama **error de redondeo**. Por eso los decimales no se comparan con `==` sino con `np.allclose()`, como vimos en [álgebra lineal](python_algebra_lineal.qmd):
+
+```{python}
+print(np.all(R == R_funcion))        # False: difieren en 6e-17
+print(np.allclose(R, R_funcion))     # True: son la misma matriz
+```
+
+Las dos formas son correctas. A mano obtenemos ceros exactos, porque ya sabemos que $\cos 90^\circ = 0$; la función sirve para **cualquier** ángulo, como $37^\circ$, donde no conocemos el coseno de memoria.
+
+**Paso 3. Aplicar cada matriz.** `M @ T` transforma los tres vértices a la vez. Por ejemplo, la rotación lleva $(3, 1)$ a $(-1, 3)$:
+
+$$
+R\,T = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 3 & 1 \\ 1 & 1 & 3 \end{pmatrix}
+     = \begin{pmatrix} -1 & -1 & -3 \\ 1 & 3 & 1 \end{pmatrix}
+$$
+
+```{python}
+R @ T
+```
+
+`R @ T` se lee **"R por T"**: es el producto de matrices $R\,T$, y `@` es el operador de Python para multiplicar matrices, como vimos en [álgebra lineal](python_algebra_lineal.qmd). No es lo mismo que `*`:
+
+| Código | Qué hace |
+|----|----|
+| `R @ T` | **Producto de matrices**: cada fila de $R$ por cada columna de $T$. |
+| `R * T` | Multiplica **elemento a elemento** (entrada por entrada en la misma posición). Aquí marcaría error, porque $R$ es de $2 \times 2$ y $T$ de $2 \times 3$. |
+
+El producto funciona porque $R$ tiene 2 columnas y $T$ tiene 2 filas, y el resultado es de $2 \times 3$: un vértice por columna. Por ejemplo, la primera columna de $T$ es el punto $(1, 1)$:
+
+- Fila 1 de $R$ por la columna: $0 \cdot 1 + (-1) \cdot 1 = -1$.
+- Fila 2 de $R$ por la columna: $1 \cdot 1 + 0 \cdot 1 = 1$.
+
+Así, el punto $(1, 1)$ va a $(-1, 1)$, la primera columna de $R\,T$. Como cada columna de $T$ es un vértice, **una sola multiplicación rota los tres vértices a la vez**.
+
+**Paso 4. Graficar.** Reutilizamos `plano()` y `dibujar()`:
+
+```{python}
+practica = {"S: escalamiento": S, "R: rotación de 90°": R,
+            "Fy: reflexión en el eje y": Fy, "Fd: reflexión en y = x": Fd,
+            "C: cizalla, k = 1": C}
+
+fig, axs = plt.subplots(1, 5, figsize=(17, 3.8))
+for ax, (nombre, M) in zip(axs, practica.items()):
+    plano(ax)
+    dibujar(ax, T, color="tab:blue")
+    dibujar(ax, M @ T, color="tab:red")
+    ax.set_title(nombre)
+fig.tight_layout()
+plt.show()
+```
+
+La rotación y las reflexiones conservan la forma del triángulo, mientras que el escalamiento y la cizalla la deforman.
+
+::: {.callout-note icon="false"}
+## ✍️ Así se escriben estas fórmulas en Quarto
+
+Las fórmulas de este ejemplo están escritas en LaTeX. Por ejemplo, $T$ y $R$ se escriben así:
+
+``` markdown
+$$
+T = \begin{pmatrix} 1 & 3 & 1 \\ 1 & 1 & 3 \end{pmatrix}, \qquad
+R = \begin{pmatrix} \cos 90^\circ & -\sin 90^\circ \\ \sin 90^\circ & \cos 90^\circ \end{pmatrix}
+  = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
+$$
+```
+
+| Se escribe | Significa |
+|----|----|
+| `$$ ... $$` | Fórmula centrada en su propio renglón (con `$ ... $` queda dentro del texto). |
+| `\begin{pmatrix} ... \end{pmatrix}` | Matriz entre paréntesis (`bmatrix` la pone entre corchetes). |
+| `&` | Separa las **columnas**. |
+| `\\` | Separa las **filas**. |
+| `\cos`, `90^\circ`, `F_y` | $\cos$, $90^\circ$, $F_y$: funciones, grados y subíndices. |
+| `\qquad`, `R\,T` | Un espacio grande y uno pequeño. |
+
+La matriz se escribe **fila por fila** tanto en LaTeX como en NumPy: `1 & 3 & 1 \\ 1 & 1 & 3` es `[[1, 3, 1], [1, 1, 3]]`. En [Documentar transformaciones en Quarto](#documentar-transformaciones-en-quarto) hay más ejemplos.
+:::
+
 ### El determinante: área y orientación
 
 El **determinante** de la matriz dice cómo cambia el **área** de cualquier figura y si se invierte su **orientación**:
@@ -154,42 +320,21 @@ for nombre, M in transformaciones.items():
     print(f"{nombre:25s} det = {np.linalg.det(M):6.2f}")
 ```
 
+En la *f-string*, lo que está entre llaves `{ }` se reemplaza por su valor, y lo que va después de los dos puntos `:` es el **formato**:
+
+| Parte | Significa |
+|----|----|
+| `{nombre:25s}` | Escribe `nombre` como texto (`s`, de *string*) ocupando **25 espacios**; si es más corto, rellena con espacios a la derecha. |
+| `{np.linalg.det(M):6.2f}` | Escribe el determinante como decimal (`f`, de *float*) con **2 decimales** (`.2`), ocupando **6 espacios** (`6`), alineado a la derecha. |
+
+Gracias a esos anchos fijos, los resultados quedan alineados como una tabla. Además, `.2f` hace que todos los números tengan dos decimales (`1.00` en lugar de `1.0`) y redondea los que tienen más: un error de redondeo como `0.9999999999999999` se mostraría como `1.00`.
+
 | Determinante | Significado |
 |------------------------------------|------------------------------------|
 | $\lvert\det M\rvert$ | Factor por el que se multiplica el área. |
 | $\det M = 1$ | Conserva el área y la orientación (como las rotaciones y las cizallas). |
 | $\det M < 0$ | **Invierte la orientación**: el triángulo queda "volteado", como las reflexiones. |
 | $\det M = 0$ | Aplasta la figura sobre una recta o un punto. |
-
-### Ver el efecto sobre todo el plano
-
-Una matriz transforma **todo** el plano, no solo una figura. Para verlo, transformemos una cuadrícula y la circunferencia unitaria:
-
-```{python}
-def dibujar_cuadricula(ax, M, color):
-    """Dibuja la imagen bajo M de las rectas x = k y y = k, para k = -3, ..., 3."""
-    t = np.linspace(-3, 3, 50)
-    for k in range(-3, 4):
-        vertical = M @ np.vstack([np.full_like(t, k), t])
-        horizontal = M @ np.vstack([t, np.full_like(t, k)])
-        ax.plot(vertical[0], vertical[1], color=color, linewidth=0.7)
-        ax.plot(horizontal[0], horizontal[1], color=color, linewidth=0.7)
-
-A = np.array([[1.5, 1], [0.5, 1]])
-t = np.linspace(0, 2 * np.pi, 200)
-circulo = np.vstack([np.cos(t), np.sin(t)])
-
-fig, axs = plt.subplots(1, 2, figsize=(10, 5))
-for ax, M, titulo in [(axs[0], np.eye(2), "Antes"), (axs[1], A, "Después de aplicar A")]:
-    plano(ax, limite=5)
-    dibujar_cuadricula(ax, M, "tab:gray")
-    imagen = M @ circulo
-    ax.plot(imagen[0], imagen[1], color="tab:red", linewidth=2)
-    ax.set_title(titulo)
-plt.show()
-```
-
-Las rectas siguen siendo **rectas** y paralelas, y la circunferencia se convierte en una **elipse**: así se comporta toda transformación lineal.
 
 ## Traslaciones y coordenadas homogéneas
 
@@ -385,34 +530,60 @@ Con Plotly podemos crear una **animación** con un cuadro por cada ángulo. Pres
 
 ```{python}
 #| output: asis
+# 0. Paquetes y datos del cubo (por si ejecutas solo este bloque)
+import numpy as np
+import plotly.graph_objects as go
+from itertools import product
+
+def rot_z(t):
+    """Matriz de rotación de ángulo t (radianes) alrededor del eje z."""
+    return np.array([[np.cos(t), -np.sin(t), 0], [np.sin(t), np.cos(t), 0], [0, 0, 1]])
+
+vertices = np.array(list(product([0, 1], repeat=3))).T      # Los 8 vértices del cubo (3 × 8)
+aristas = [(i, j) for i in range(8) for j in range(i + 1, 8)
+           if np.abs(vertices[:, i] - vertices[:, j]).sum() == 1]   # Las 12 aristas
+
+# 1. Convertir las 12 aristas en UNA sola línea que Plotly pueda dibujar
 def lineas_cubo(V):
     """Regresa las coordenadas de las aristas separadas por None, para dibujarlas como una sola línea."""
-    xs, ys, zs = [], [], []
-    for i, j in aristas:
-        xs += [V[0, i], V[0, j], None]
-        ys += [V[1, i], V[1, j], None]
-        zs += [V[2, i], V[2, j], None]
+    xs, ys, zs = [], [], []                  # Listas vacías para las coordenadas x, y, z
+    for i, j in aristas:                     # Cada arista une el vértice i con el vértice j
+        xs += [V[0, i], V[0, j], None]       # Fila 0 = coordenadas x de los dos extremos;
+        ys += [V[1, i], V[1, j], None]       # None "levanta el lápiz" para que la siguiente
+        zs += [V[2, i], V[2, j], None]       # arista no quede unida a esta
     return xs, ys, zs
 
-angulos = np.radians(np.arange(0, 361, 15))
+# 2. Un cuadro de la animación por cada ángulo: 0°, 15°, 30°, ..., 360°
+angulos = np.radians(np.arange(0, 361, 15))  # rot_z() recibe el ángulo en radianes
 cuadros = []
 for a in angulos:
-    xs, ys, zs = lineas_cubo(rot_z(a) @ vertices)
+    xs, ys, zs = lineas_cubo(rot_z(a) @ vertices)    # Rotar los 8 vértices a la vez y armar las aristas
     cuadros.append(go.Frame(data=[go.Scatter3d(x=xs, y=ys, z=zs, mode="lines", line={"width": 6})],
-                            name=f"{np.degrees(a):.0f}°"))
+                            name=f"{np.degrees(a):.0f}°"))   # El nombre del cuadro, p. ej. "45°"
 
+# 3. La figura: empieza con el cubo sin rotar y guarda todos los cuadros
 xs, ys, zs = lineas_cubo(vertices)
 fig = go.Figure(data=[go.Scatter3d(x=xs, y=ys, z=zs, mode="lines", line={"width": 6})], frames=cuadros)
+
+# 4. Ejes fijos, botón ▶ y barra deslizante
 fig.update_layout(
     title="Rotación del cubo alrededor del eje z",
+    # Ejes con rango fijo: si cambiaran en cada cuadro, el cubo parecería moverse o cambiar de tamaño
     scene={"xaxis": {"range": [-1.5, 1.5]}, "yaxis": {"range": [-1.5, 1.5]}, "zaxis": {"range": [0, 1.5]},
-           "aspectmode": "cube"},
+           "aspectmode": "cube"},            # Misma escala en los tres ejes
+    # Botón ▶: "animate" con None reproduce todos los cuadros en orden
     updatemenus=[{"type": "buttons", "buttons": [{"label": "▶", "method": "animate", "args": [None]}]}],
+    # Barra deslizante: un paso por cuadro; al elegirlo salta a ese cuadro por su nombre
     sliders=[{"steps": [{"label": c.name, "method": "animate", "args": [[c.name]]} for c in cuadros]}],
     width=600, height=550,
 )
 fig.show()
 ```
+
+La idea es la misma que la de un **folioscopio** (los dibujos que se animan al pasar las hojas rápido): cada `go.Frame` es una "hoja" con el cubo rotado un ángulo distinto, y Plotly las muestra una tras otra. Dos detalles importantes:
+
+- **`None` separa las aristas.** `Scatter3d` con `mode="lines"` une todos los puntos en orden. Sin los `None`, el final de una arista se uniría con el inicio de la siguiente y aparecerían diagonales que no son del cubo.
+- **La rotación es la misma de siempre.** `rot_z(a) @ vertices` multiplica la matriz de $3 \times 3$ por la matriz de vértices de $3 \times 8$: una sola multiplicación rota los 8 vértices, igual que `M @ T` rotaba los vértices del triángulo.
 
 ## Documentar transformaciones en Quarto
 

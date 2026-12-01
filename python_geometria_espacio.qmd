@@ -20,7 +20,7 @@ if (length(venv_python) > 0) {
 }
 ```
 
-> **Fecha:** *por definir*
+> **Fecha:** 03 de diciembre, 2026
 
 En la **Unidad 2** de Geometría Analítica trabajan con rectas y planos en el espacio. En este capítulo resolveremos ejercicios de esa unidad con Python: primero las **operaciones** con NumPy y después la **gráfica** en 3D para comprobar que el resultado tiene sentido.
 
@@ -69,6 +69,8 @@ def plano_z(n, d, X, Y):
     return (d - a * X - b * Y) / c
 ```
 
+![](figures/python_plano_z.png){fig-align="center"}
+
 ## Ejemplos resueltos
 
 Los siguientes ejemplos vienen de la lista de ejercicios de la Unidad 2, ordenados de **básico** a **avanzado**.
@@ -108,6 +110,8 @@ plt.show()
 
 `cortes[:, 0]` toma la columna 0 (todas las $x$), igual que en el capítulo de [NumPy](python_numpy.qmd).
 
+![](figures/python_plano_vector_normal.png){fig-align="center"}
+
 ### Básico 2. ¿Paralelos distintos o coincidentes?
 
 > Determine si los planos $2x - y + z = 1$ y $4x - 2y + 2z = 7$ son paralelos distintos o coincidentes.
@@ -140,6 +144,8 @@ ax.set_zlabel("z")
 ax.set_title("2x − y + z = 1 (azul) y 4x − 2y + 2z = 7 (naranja)")
 plt.show()
 ```
+
+![](figures/python_planos_paralelos.png){fig-align="center"}
 
 ### Medio 1. El plano que pasa por tres puntos
 
@@ -190,6 +196,8 @@ ax.set_zlabel("z")
 ax.set_title("Plano por P, Q y R: x + y + z = 1")
 plt.show()
 ```
+
+![](figures/python_plano_tres_puntos.png){fig-align="center"}
 
 ### Medio 2. Distancia de un punto a un plano
 

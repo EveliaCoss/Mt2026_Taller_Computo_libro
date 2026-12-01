@@ -33,7 +33,7 @@ def _mostrar_en_libro(self, *args, **kwargs):
 go.Figure.show = _mostrar_en_libro
 ```
 
-> **Fecha:** 26 de noviembre, 2026
+> **Fecha:** 01 de diciembre, 2026
 
 En las partes [I](python_visualizacion.qmd) y [II](python_visualizacion2.qmd) trabajamos en el plano. Ahora pasaremos al **espacio**: superficies, curvas y mapas de calor en tres dimensiones, primero con Matplotlib (gráficas estáticas) y después con Plotly (gráficas interactivas que puedes girar).
 
@@ -267,7 +267,7 @@ Los puntos oscuros están cerca del origen y los claros en las esquinas del cubo
 
 ## Gráficas 3D interactivas con Plotly
 
-Las gráficas de Matplotlib son imágenes fijas: el punto de vista se elige al programarlas. Con Plotly puedes **girarlas con el ratón**, hacer zoom y ver el valor de cada punto. Usaremos el módulo `plotly.graph_objects` (`go`), que vimos en la [primera parte](python_visualizacion_plotly.qmd#superficie-en-3d).
+Las gráficas de Matplotlib son imágenes fijas: el punto de vista se elige al programarlas. Con Plotly puedes **girarlas con el ratón**, hacer zoom y ver el valor de cada punto. Usaremos el módulo `plotly.graph_objects` (`go`); en [Varias gráficas en una figura y gráficas interactivas con Plotly](python_visualizacion_plotly.qmd) veremos más gráficas con Plotly.
 
 | Función de Plotly | ¿Qué dibuja? | Equivalente en Matplotlib |
 |------------------------|------------------------|------------------------|

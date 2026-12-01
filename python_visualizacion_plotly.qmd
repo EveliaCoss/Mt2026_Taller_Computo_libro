@@ -35,12 +35,14 @@ def _mostrar_en_libro(self, *args, **kwargs):
 go.Figure.show = _mostrar_en_libro
 ```
 
+> **Fecha:** 03 de diciembre, 2026
+
 En el capítulo [Visualización de datos con Matplotlib](python_visualizacion.qmd) hicimos **una gráfica por figura** con Matplotlib. En este capítulo veremos dos cosas nuevas:
 
 - Reunir **varias gráficas en una sola figura** con `plt.subplots()`, para compararlas lado a lado.
 - Hacer **gráficas interactivas** con **Plotly**: zoom, desplazamiento e información al pasar el ratón.
 
-Las bibliotecas son las mismas del capítulo anterior; si aún no las instalas, sigue los pasos de [Antes de empezar](python_visualizacion.qmd#antes-de-empezar).
+Las bibliotecas son las mismas de [Visualización de datos con Matplotlib](python_visualizacion.qmd); si aún no las instalas, sigue los pasos de [Antes de empezar](python_visualizacion.qmd#antes-de-empezar).
 
 ```{python}
 import numpy as np
@@ -85,7 +87,7 @@ Observa que `axs` es un **arreglo de NumPy** de 2 × 2, por eso usamos `axs[fila
 
 ### El mismo dato, dos gráficas
 
-En el capítulo anterior vimos [qué gráfica elegir](python_visualizacion.qmd#qué-gráfica-elegir-para-explicar-algo) según la pregunta. Con `subplots()` podemos comprobarlo poniendo dos gráficas lado a lado. Contemos en qué dígito terminan los números primos menores que 1000. Con una **gráfica de pastel** es difícil decidir qué rebanada es mayor, porque el ojo compara **ángulos** con poca precisión. Con **barras** comparamos **alturas** sobre una misma base, y la respuesta salta a la vista:
+En [Visualización de datos con Matplotlib](python_visualizacion.qmd) vimos [qué gráfica elegir](python_visualizacion.qmd#qué-gráfica-elegir-para-explicar-algo) según la pregunta. Con `subplots()` podemos comprobarlo poniendo dos gráficas lado a lado. Contemos en qué dígito terminan los números primos menores que 1000. Con una **gráfica de pastel** es difícil decidir qué rebanada es mayor, porque el ojo compara **ángulos** con poca precisión. Con **barras** comparamos **alturas** sobre una misma base, y la respuesta salta a la vista:
 
 ```{python}
 # Paso 1: contar en qué dígito terminan los primos menores que 1000
@@ -129,7 +131,7 @@ Con barras se ve de inmediato que el 7 es el más frecuente, que 1, 3 y 9 están
 
 ### Las cuatro gráficas en una sola figura
 
-En el capítulo anterior hicimos [cada gráfica por separado](python_visualizacion.qmd#datos-para-los-ejemplos): barras, histograma, caja y pastel. Ahora podemos reunirlas en una figura de 2 × 2 con `plt.subplots()`. Observa que el código de cada gráfica es el mismo, pero ahora usamos los **métodos** de cada `ax` (`axs[0, 0].bar()`, `axs[0, 0].set_title()`...) en lugar de `plt.bar()` y `plt.title()`:
+En [Visualización de datos con Matplotlib](python_visualizacion.qmd) hicimos [cada gráfica por separado](python_visualizacion.qmd#datos-para-los-ejemplos): barras, histograma, caja y pastel. Ahora podemos reunirlas en una figura de 2 × 2 con `plt.subplots()`. Observa que el código de cada gráfica es el mismo, pero ahora usamos los **métodos** de cada `ax` (`axs[0, 0].bar()`, `axs[0, 0].set_title()`...) en lugar de `plt.bar()` y `plt.title()`:
 
 Primero volvemos a crear los mismos datos simulados:
 
@@ -178,7 +180,7 @@ plt.show()
 
 ### Las dos gráficas juntas
 
-En el capítulo anterior graficamos $f(x, y) = \sin(x)\cos(y)$ como [mapa de calor y como curvas de nivel](python_visualizacion.qmd#funciones-de-dos-variables), cada uno en su figura. Comparemos ambas representaciones lado a lado con `plt.subplots(1, 2)`:
+En [Visualización de datos con Matplotlib](python_visualizacion.qmd) graficamos $f(x, y) = \sin(x)\cos(y)$ como [mapa de calor y como curvas de nivel](python_visualizacion.qmd#funciones-de-dos-variables), cada uno en su figura. Comparemos ambas representaciones lado a lado con `plt.subplots(1, 2)`:
 
 ```{python}
 x = np.linspace(-2 * np.pi, 2 * np.pi, 200)

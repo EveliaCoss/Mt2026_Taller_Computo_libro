@@ -22,7 +22,7 @@ if (length(venv_python) > 0) {
 
 > **Fecha:** 19 de noviembre, 2026
 
-En [Visualización de datos con Matplotlib](python_visualizacion.qmd) aprendimos a construir gráficas y a estudiar curvas y lugares geométricos, y en [Varias gráficas en una figura y gráficas interactivas con Plotly](python_visualizacion_plotly.qmd) a reunir varias gráficas en una figura. En esta segunda parte conoceremos **Seaborn**, una biblioteca para gráficas estadísticas, y profundizaremos en los **mapas de calor** en 2D.
+En [Visualización de datos con Matplotlib](python_visualizacion.qmd) aprendimos a construir gráficas y a estudiar curvas y lugares geométricos. En esta segunda parte conoceremos **Seaborn**, una biblioteca para gráficas estadísticas, y profundizaremos en los **mapas de calor** en 2D.
 
 Al terminar este capítulo podrás:
 
@@ -51,7 +51,7 @@ import seaborn as sns
 import plotly.express as px
 
 sns.set_theme(style="whitegrid")       # Estilo general de las gráficas
-iris = px.data.iris()                  # El conjunto iris que conocimos en la primera parte
+iris = px.data.iris()                  # El conjunto iris: medidas de 150 flores de tres especies
 ```
 
 | Función de Seaborn | Gráfica |

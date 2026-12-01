@@ -553,7 +553,7 @@ mejor   # 9.5
 3.  Corrige el dato erróneo (`95` debía ser `9.5`) y vuelve a ejecutar. La última línea debe regresar el promedio.
 
 ```{pyodide}
-#| exercise: bp5
+#| exercise: bp4
 CALIFICACION_MINIMA = 0
 CALIFICACION_MAXIMA = 10
 
@@ -567,7 +567,7 @@ promedio
 ```
 
 ```{pyodide}
-#| exercise: bp5
+#| exercise: bp4
 #| check: true
 if "assert" not in user_code:
     feedback = {"correct": False, "message": "Agrega las verificaciones con assert antes de calcular el promedio."}
@@ -578,7 +578,7 @@ else:
 feedback
 ```
 
-:::: {.hint exercise="bp5"}
+:::: {.hint exercise="bp4"}
 ::: {.callout-note collapse="false"}
 ## Pista
 
@@ -586,7 +586,7 @@ Usa las funciones integradas `len()`, `min()` y `max()`: `assert min(calificacio
 :::
 ::::
 
-:::: {.solution exercise="bp5"}
+:::: {.solution exercise="bp4"}
 ::: {.callout-tip collapse="false"}
 ## Solución
 
@@ -611,7 +611,7 @@ promedio   # 9.0
 Cada línea del editor produce un error diferente. Quita el `#` de **una línea a la vez**, ejecuta y anota el **tipo de error**. Después escribe cómo lo evitarías.
 
 ```{pyodide}
-#| exercise: bp6
+#| exercise: bp5
 # print(10 / 0)
 # print(int("diez"))
 # print([1, 2, 3][5])
@@ -629,7 +629,7 @@ Cada línea del editor produce un error diferente. Quita el `#` de **una línea 
 | `"Edad: " + 20`    |               |                     |
 | `print(resultado)` |               |                     |
 
-:::: {.hint exercise="bp6"}
+:::: {.hint exercise="bp5"}
 ::: {.callout-note collapse="false"}
 ## Pista
 
@@ -637,7 +637,7 @@ El tipo de error aparece al inicio de la última línea del mensaje, por ejemplo
 :::
 ::::
 
-:::: {.solution exercise="bp6"}
+:::: {.solution exercise="bp5"}
 ::: {.callout-tip collapse="false"}
 ## Solución
 

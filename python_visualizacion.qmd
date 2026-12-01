@@ -34,7 +34,7 @@ En este capítulo y en el siguiente usaremos dos bibliotecas:
 | Formato de salida | PNG, PDF, SVG. | HTML. |
 | Estilo de código | Se construye paso a paso (ejes, líneas, etiquetas). | Una función crea la gráfica completa. |
 
-En este capítulo aprenderemos a construir gráficas con **Matplotlib**, una gráfica por figura. En el siguiente, [Varias gráficas en una figura y gráficas interactivas con Plotly](python_visualizacion_plotly.qmd), reuniremos varias gráficas en una sola figura y haremos gráficas interactivas con **Plotly**.
+En este capítulo aprenderemos a construir gráficas con **Matplotlib**, una gráfica por figura. Más adelante, en [Varias gráficas en una figura y gráficas interactivas con Plotly](python_visualizacion_plotly.qmd), reuniremos varias gráficas en una sola figura y haremos gráficas interactivas con **Plotly**.
 
 ## Antes de empezar
 
@@ -216,7 +216,7 @@ Casi todas las funciones existen en los dos estilos; la diferencia más común e
 | Mostrar | `plt.show()` | `plt.show()` | Muestra la figura. |
 
 ::: callout-tip
-No mezcles los dos estilos en la misma gráfica mientras aprendes. En este capítulo usaremos el estilo `plt`, salvo cuando una función configure los ejes por nosotros (como `plano_cartesiano(ax)`, en la parte de geometría analítica). En el [siguiente capítulo](python_visualizacion_plotly.qmd#varias-gráficas-en-una-figura-subplots) usaremos el estilo `ax` para poner varias gráficas en una figura.
+No mezcles los dos estilos en la misma gráfica mientras aprendes. En este capítulo usaremos el estilo `plt`, salvo cuando una función configure los ejes por nosotros (como `plano_cartesiano(ax)`, en la parte de geometría analítica). En [varias gráficas en una figura](python_visualizacion_plotly.qmd#varias-gráficas-en-una-figura-subplots) usaremos el estilo `ax` para poner varias gráficas en una figura.
 :::
 
 ## Coordenadas: colocar puntos en una gráfica
@@ -477,7 +477,7 @@ Una gráfica es una **respuesta visual a una pregunta**. Antes de escribir códi
 | Una función de **dos variables** | ¿Dónde están los máximos, mínimos y puntos silla? | **Curvas de nivel** o **mapa de calor** | $f(x, y) = x^2 - y^2$. | 3D si una vista 2D basta. |
 | La **forma** de una superficie | ¿Cómo se ve $z = f(x, y)$? | **Superficie 3D** (mejor interactiva, con Plotly) | Un paraboloide. | 3D estática si oculta partes importantes. |
 
-En el siguiente capítulo veremos [el mismo dato en dos gráficas](python_visualizacion_plotly.qmd#el-mismo-dato-dos-gráficas): un pastel y unas barras **lado a lado**, para comparar cuál se lee mejor.
+Más adelante veremos [el mismo dato en dos gráficas](python_visualizacion_plotly.qmd#el-mismo-dato-dos-gráficas): un pastel y unas barras **lado a lado**, para comparar cuál se lee mejor.
 
 ::: callout-tip
 ## Tres preguntas antes de graficar
@@ -612,7 +612,7 @@ plt.show()                                          # Paso 4: mostrar la gráfic
 
 `autopct="%1.0f%%"` muestra el porcentaje de cada rebanada sin decimales. Úsala solo con **pocas** categorías; si hay muchas, una gráfica de barras se lee mejor.
 
-En el siguiente capítulo reuniremos [las cuatro gráficas en una sola figura](python_visualizacion_plotly.qmd#las-cuatro-gráficas-en-una-sola-figura).
+Más adelante reuniremos [las cuatro gráficas en una sola figura](python_visualizacion_plotly.qmd#las-cuatro-gráficas-en-una-sola-figura).
 
 ## Funciones de dos variables
 
@@ -681,7 +681,7 @@ plt.show()
 
 `levels` indica cuántas curvas dibujar. Con `plt.contourf()` (con *f* de *filled*) se rellenan las regiones entre curvas.
 
-En el siguiente capítulo pondremos [las dos gráficas juntas](python_visualizacion_plotly.qmd#las-dos-gráficas-juntas) para compararlas.
+Más adelante pondremos [las dos gráficas juntas](python_visualizacion_plotly.qmd#las-dos-gráficas-juntas) para compararlas.
 
 ## De SymPy a una gráfica
 
