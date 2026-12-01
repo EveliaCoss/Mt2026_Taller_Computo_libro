@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>71&nbsp; Geometría analítica en el espacio con Python: rectas y planos – Taller de Cómputo</title>
+<title>73&nbsp; Geometría analítica en el espacio con Python: rectas y planos – Taller de Cómputo</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -169,7 +169,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./intro_python.html"><strong>Sección 7</strong> - Introducción a Python</a></li><li class="breadcrumb-item"><a href="./python_geometria_espacio.html"><span class="chapter-number">71</span>&nbsp; <span class="chapter-title">Geometría analítica en el espacio con Python: rectas y planos</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./intro_python.html"><strong>Sección 7</strong> - Introducción a Python</a></li><li class="breadcrumb-item"><a href="./python_geometria_espacio.html"><span class="chapter-number">73</span>&nbsp; <span class="chapter-title">Geometría analítica en el espacio con Python: rectas y planos</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -721,32 +721,44 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./game12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">69</span>&nbsp; <span class="chapter-title"><strong>🎮 AhaSlides 12 -Manos a la obra</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./python_visualizacion3d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">69</span>&nbsp; <span class="chapter-title">Visualización III: gráficas en 3D</span></span></a>
+ <span class="menu-text"><span class="chapter-number">70</span>&nbsp; <span class="chapter-title">Visualización III: gráficas en 3D</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./game13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">71</span>&nbsp; <span class="chapter-title"><strong>🎮 AhaSlides 13 -Manos a la obra</strong></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./python_visualizacion_plotly.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">70</span>&nbsp; <span class="chapter-title">Varias gráficas en una figura y gráficas interactivas con Plotly</span></span></a>
+ <span class="menu-text"><span class="chapter-number">72</span>&nbsp; <span class="chapter-title">Varias gráficas en una figura y gráficas interactivas con Plotly</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./python_geometria_espacio.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">71</span>&nbsp; <span class="chapter-title">Geometría analítica en el espacio con Python: rectas y planos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">73</span>&nbsp; <span class="chapter-title">Geometría analítica en el espacio con Python: rectas y planos</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./python_proyecto_integrador.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">72</span>&nbsp; <span class="chapter-title"><strong>🧩 Proyecto integrador: atlas de cónicas rotadas</strong></span></span></a>
+ <span class="menu-text"><span class="chapter-number">74</span>&nbsp; <span class="chapter-title"><strong>🧩 Proyecto integrador: atlas de cónicas rotadas</strong></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./python_proyecto_primos.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">73</span>&nbsp; <span class="chapter-title"><strong>🔢 Proyecto alternativo: atlas de números primos</strong></span></span></a>
+ <span class="menu-text"><span class="chapter-number">75</span>&nbsp; <span class="chapter-title"><strong>🔢 Proyecto alternativo: atlas de números primos</strong></span></span></a>
   </div>
 </li>
       </ul>
@@ -796,36 +808,36 @@ window.Quarto = {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#de-la-geometría-analítica-a-numpy" id="toc-de-la-geometría-analítica-a-numpy" class="nav-link active" data-scroll-target="#de-la-geometría-analítica-a-numpy"><span class="header-section-number">71.1</span> De la Geometría Analítica a NumPy</a></li>
-  <li><a href="#ejemplos-resueltos" id="toc-ejemplos-resueltos" class="nav-link" data-scroll-target="#ejemplos-resueltos"><span class="header-section-number">71.2</span> Ejemplos resueltos</a>
+  <li><a href="#de-la-geometría-analítica-a-numpy" id="toc-de-la-geometría-analítica-a-numpy" class="nav-link active" data-scroll-target="#de-la-geometría-analítica-a-numpy"><span class="header-section-number">73.1</span> De la Geometría Analítica a NumPy</a></li>
+  <li><a href="#ejemplos-resueltos" id="toc-ejemplos-resueltos" class="nav-link" data-scroll-target="#ejemplos-resueltos"><span class="header-section-number">73.2</span> Ejemplos resueltos</a>
   <ul>
-  <li><a href="#básico-1.-representar-gráficamente-un-plano" id="toc-básico-1.-representar-gráficamente-un-plano" class="nav-link" data-scroll-target="#básico-1.-representar-gráficamente-un-plano"><span class="header-section-number">71.2.1</span> Básico 1. Representar gráficamente un plano</a></li>
-  <li><a href="#básico-2.-paralelos-distintos-o-coincidentes" id="toc-básico-2.-paralelos-distintos-o-coincidentes" class="nav-link" data-scroll-target="#básico-2.-paralelos-distintos-o-coincidentes"><span class="header-section-number">71.2.2</span> Básico 2. ¿Paralelos distintos o coincidentes?</a></li>
-  <li><a href="#medio-1.-el-plano-que-pasa-por-tres-puntos" id="toc-medio-1.-el-plano-que-pasa-por-tres-puntos" class="nav-link" data-scroll-target="#medio-1.-el-plano-que-pasa-por-tres-puntos"><span class="header-section-number">71.2.3</span> Medio 1. El plano que pasa por tres puntos</a></li>
-  <li><a href="#medio-2.-distancia-de-un-punto-a-un-plano" id="toc-medio-2.-distancia-de-un-punto-a-un-plano" class="nav-link" data-scroll-target="#medio-2.-distancia-de-un-punto-a-un-plano"><span class="header-section-number">71.2.4</span> Medio 2. Distancia de un punto a un plano</a></li>
-  <li><a href="#avanzado-1.-la-recta-de-intersección-de-dos-planos" id="toc-avanzado-1.-la-recta-de-intersección-de-dos-planos" class="nav-link" data-scroll-target="#avanzado-1.-la-recta-de-intersección-de-dos-planos"><span class="header-section-number">71.2.5</span> Avanzado 1. La recta de intersección de dos planos</a></li>
-  <li><a href="#avanzado-2.-el-ángulo-entre-dos-planos-que-no-se-pueden-despejar-en-z" id="toc-avanzado-2.-el-ángulo-entre-dos-planos-que-no-se-pueden-despejar-en-z" class="nav-link" data-scroll-target="#avanzado-2.-el-ángulo-entre-dos-planos-que-no-se-pueden-despejar-en-z"><span class="header-section-number">71.2.6</span> Avanzado 2. El ángulo entre dos planos que no se pueden despejar en <span class="math inline">\(z\)</span></a></li>
+  <li><a href="#básico-1.-representar-gráficamente-un-plano" id="toc-básico-1.-representar-gráficamente-un-plano" class="nav-link" data-scroll-target="#básico-1.-representar-gráficamente-un-plano"><span class="header-section-number">73.2.1</span> Básico 1. Representar gráficamente un plano</a></li>
+  <li><a href="#básico-2.-paralelos-distintos-o-coincidentes" id="toc-básico-2.-paralelos-distintos-o-coincidentes" class="nav-link" data-scroll-target="#básico-2.-paralelos-distintos-o-coincidentes"><span class="header-section-number">73.2.2</span> Básico 2. ¿Paralelos distintos o coincidentes?</a></li>
+  <li><a href="#medio-1.-el-plano-que-pasa-por-tres-puntos" id="toc-medio-1.-el-plano-que-pasa-por-tres-puntos" class="nav-link" data-scroll-target="#medio-1.-el-plano-que-pasa-por-tres-puntos"><span class="header-section-number">73.2.3</span> Medio 1. El plano que pasa por tres puntos</a></li>
+  <li><a href="#medio-2.-distancia-de-un-punto-a-un-plano" id="toc-medio-2.-distancia-de-un-punto-a-un-plano" class="nav-link" data-scroll-target="#medio-2.-distancia-de-un-punto-a-un-plano"><span class="header-section-number">73.2.4</span> Medio 2. Distancia de un punto a un plano</a></li>
+  <li><a href="#avanzado-1.-la-recta-de-intersección-de-dos-planos" id="toc-avanzado-1.-la-recta-de-intersección-de-dos-planos" class="nav-link" data-scroll-target="#avanzado-1.-la-recta-de-intersección-de-dos-planos"><span class="header-section-number">73.2.5</span> Avanzado 1. La recta de intersección de dos planos</a></li>
+  <li><a href="#avanzado-2.-el-ángulo-entre-dos-planos-que-no-se-pueden-despejar-en-z" id="toc-avanzado-2.-el-ángulo-entre-dos-planos-que-no-se-pueden-despejar-en-z" class="nav-link" data-scroll-target="#avanzado-2.-el-ángulo-entre-dos-planos-que-no-se-pueden-despejar-en-z"><span class="header-section-number">73.2.6</span> Avanzado 2. El ángulo entre dos planos que no se pueden despejar en <span class="math inline">\(z\)</span></a></li>
   </ul></li>
-  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">71.3</span> Ejercicios</a>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">73.3</span> Ejercicios</a>
   <ul>
-  <li><a href="#ejercicio-1.-representar-un-plano-básico" id="toc-ejercicio-1.-representar-un-plano-básico" class="nav-link" data-scroll-target="#ejercicio-1.-representar-un-plano-básico"><span class="header-section-number">71.3.1</span> Ejercicio 1. Representar un plano (básico)</a></li>
-  <li><a href="#ejercicio-2.-distancia-entre-planos-paralelos-básico" id="toc-ejercicio-2.-distancia-entre-planos-paralelos-básico" class="nav-link" data-scroll-target="#ejercicio-2.-distancia-entre-planos-paralelos-básico"><span class="header-section-number">71.3.2</span> Ejercicio 2. Distancia entre planos paralelos (básico)</a></li>
-  <li><a href="#ejercicio-3.-el-plano-que-pasa-por-tres-puntos-medio" id="toc-ejercicio-3.-el-plano-que-pasa-por-tres-puntos-medio" class="nav-link" data-scroll-target="#ejercicio-3.-el-plano-que-pasa-por-tres-puntos-medio"><span class="header-section-number">71.3.3</span> Ejercicio 3. El plano que pasa por tres puntos (medio)</a></li>
-  <li><a href="#ejercicio-4.-paralelos-u-ortogonales-medio" id="toc-ejercicio-4.-paralelos-u-ortogonales-medio" class="nav-link" data-scroll-target="#ejercicio-4.-paralelos-u-ortogonales-medio"><span class="header-section-number">71.3.4</span> Ejercicio 4. ¿Paralelos u ortogonales? (medio)</a></li>
-  <li><a href="#ejercicio-5.-intersección-de-una-recta-con-un-plano-avanzado" id="toc-ejercicio-5.-intersección-de-una-recta-con-un-plano-avanzado" class="nav-link" data-scroll-target="#ejercicio-5.-intersección-de-una-recta-con-un-plano-avanzado"><span class="header-section-number">71.3.5</span> Ejercicio 5. Intersección de una recta con un plano (avanzado)</a></li>
+  <li><a href="#ejercicio-1.-representar-un-plano-básico" id="toc-ejercicio-1.-representar-un-plano-básico" class="nav-link" data-scroll-target="#ejercicio-1.-representar-un-plano-básico"><span class="header-section-number">73.3.1</span> Ejercicio 1. Representar un plano (básico)</a></li>
+  <li><a href="#ejercicio-2.-distancia-entre-planos-paralelos-básico" id="toc-ejercicio-2.-distancia-entre-planos-paralelos-básico" class="nav-link" data-scroll-target="#ejercicio-2.-distancia-entre-planos-paralelos-básico"><span class="header-section-number">73.3.2</span> Ejercicio 2. Distancia entre planos paralelos (básico)</a></li>
+  <li><a href="#ejercicio-3.-el-plano-que-pasa-por-tres-puntos-medio" id="toc-ejercicio-3.-el-plano-que-pasa-por-tres-puntos-medio" class="nav-link" data-scroll-target="#ejercicio-3.-el-plano-que-pasa-por-tres-puntos-medio"><span class="header-section-number">73.3.3</span> Ejercicio 3. El plano que pasa por tres puntos (medio)</a></li>
+  <li><a href="#ejercicio-4.-paralelos-u-ortogonales-medio" id="toc-ejercicio-4.-paralelos-u-ortogonales-medio" class="nav-link" data-scroll-target="#ejercicio-4.-paralelos-u-ortogonales-medio"><span class="header-section-number">73.3.4</span> Ejercicio 4. ¿Paralelos u ortogonales? (medio)</a></li>
+  <li><a href="#ejercicio-5.-intersección-de-una-recta-con-un-plano-avanzado" id="toc-ejercicio-5.-intersección-de-una-recta-con-un-plano-avanzado" class="nav-link" data-scroll-target="#ejercicio-5.-intersección-de-una-recta-con-un-plano-avanzado"><span class="header-section-number">73.3.5</span> Ejercicio 5. Intersección de una recta con un plano (avanzado)</a></li>
   </ul></li>
-  <li><a href="#reto-final-cuatro-planos-y-una-recta" id="toc-reto-final-cuatro-planos-y-una-recta" class="nav-link" data-scroll-target="#reto-final-cuatro-planos-y-una-recta"><span class="header-section-number">71.4</span> Reto final: cuatro planos y una recta</a></li>
-  <li><a href="#resumen" id="toc-resumen" class="nav-link" data-scroll-target="#resumen"><span class="header-section-number">71.5</span> Resumen</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">71.6</span> Referencias</a></li>
+  <li><a href="#reto-final-cuatro-planos-y-una-recta" id="toc-reto-final-cuatro-planos-y-una-recta" class="nav-link" data-scroll-target="#reto-final-cuatro-planos-y-una-recta"><span class="header-section-number">73.4</span> Reto final: cuatro planos y una recta</a></li>
+  <li><a href="#resumen" id="toc-resumen" class="nav-link" data-scroll-target="#resumen"><span class="header-section-number">73.5</span> Resumen</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">73.6</span> Referencias</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./intro_python.html"><strong>Sección 7</strong> - Introducción a Python</a></li><li class="breadcrumb-item"><a href="./python_geometria_espacio.html"><span class="chapter-number">71</span>&nbsp; <span class="chapter-title">Geometría analítica en el espacio con Python: rectas y planos</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./intro_python.html"><strong>Sección 7</strong> - Introducción a Python</a></li><li class="breadcrumb-item"><a href="./python_geometria_espacio.html"><span class="chapter-number">73</span>&nbsp; <span class="chapter-title">Geometría analítica en el espacio con Python: rectas y planos</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">71</span>&nbsp; <span class="chapter-title">Geometría analítica en el espacio con Python: rectas y planos</span></h1>
+<h1 class="title"><span class="chapter-number">73</span>&nbsp; <span class="chapter-title">Geometría analítica en el espacio con Python: rectas y planos</span></h1>
 </div>
 
 
@@ -867,8 +879,8 @@ window.Quarto = {
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<section id="de-la-geometría-analítica-a-numpy" class="level2" data-number="71.1">
-<h2 data-number="71.1" class="anchored" data-anchor-id="de-la-geometría-analítica-a-numpy"><span class="header-section-number">71.1</span> De la Geometría Analítica a NumPy</h2>
+<section id="de-la-geometría-analítica-a-numpy" class="level2" data-number="73.1">
+<h2 data-number="73.1" class="anchored" data-anchor-id="de-la-geometría-analítica-a-numpy"><span class="header-section-number">73.1</span> De la Geometría Analítica a NumPy</h2>
 <p>El plano <span class="math inline">\(ax + by + cz = d\)</span> tiene <strong>vector normal</strong> <span class="math inline">\(\mathbf{n} = (a, b, c)\)</span>, y si <span class="math inline">\(c \neq 0\)</span> podemos despejar</p>
 <p><span class="math display">\[z = \frac{d - ax - by}{c},\]</span></p>
 <p>que es una función de dos variables. Por eso se grafica igual que <span class="math inline">\(f(x, y)\)</span>: creamos una malla, evaluamos <span class="math inline">\(z\)</span> y la dibujamos con <code>plot_surface()</code> sobre <strong>ejes 3D</strong>, que se escriben con <code>ax.</code> en lugar de <code>plt.</code>.</p>
@@ -934,11 +946,11 @@ window.Quarto = {
 </figure>
 </div>
 </section>
-<section id="ejemplos-resueltos" class="level2" data-number="71.2">
-<h2 data-number="71.2" class="anchored" data-anchor-id="ejemplos-resueltos"><span class="header-section-number">71.2</span> Ejemplos resueltos</h2>
+<section id="ejemplos-resueltos" class="level2" data-number="73.2">
+<h2 data-number="73.2" class="anchored" data-anchor-id="ejemplos-resueltos"><span class="header-section-number">73.2</span> Ejemplos resueltos</h2>
 <p>Los siguientes ejemplos vienen de la lista de ejercicios de la Unidad 2, ordenados de <strong>básico</strong> a <strong>avanzado</strong>.</p>
-<section id="básico-1.-representar-gráficamente-un-plano" class="level3" data-number="71.2.1">
-<h3 data-number="71.2.1" class="anchored" data-anchor-id="básico-1.-representar-gráficamente-un-plano"><span class="header-section-number">71.2.1</span> Básico 1. Representar gráficamente un plano</h3>
+<section id="básico-1.-representar-gráficamente-un-plano" class="level3" data-number="73.2.1">
+<h3 data-number="73.2.1" class="anchored" data-anchor-id="básico-1.-representar-gráficamente-un-plano"><span class="header-section-number">73.2.1</span> Básico 1. Representar gráficamente un plano</h3>
 <blockquote class="blockquote">
 <p>Represente gráficamente el plano <span class="math inline">\(x + y - z = 1\)</span>.</p>
 </blockquote>
@@ -986,8 +998,8 @@ window.Quarto = {
 </figure>
 </div>
 </section>
-<section id="básico-2.-paralelos-distintos-o-coincidentes" class="level3" data-number="71.2.2">
-<h3 data-number="71.2.2" class="anchored" data-anchor-id="básico-2.-paralelos-distintos-o-coincidentes"><span class="header-section-number">71.2.2</span> Básico 2. ¿Paralelos distintos o coincidentes?</h3>
+<section id="básico-2.-paralelos-distintos-o-coincidentes" class="level3" data-number="73.2.2">
+<h3 data-number="73.2.2" class="anchored" data-anchor-id="básico-2.-paralelos-distintos-o-coincidentes"><span class="header-section-number">73.2.2</span> Básico 2. ¿Paralelos distintos o coincidentes?</h3>
 <blockquote class="blockquote">
 <p>Determine si los planos <span class="math inline">\(2x - y + z = 1\)</span> y <span class="math inline">\(4x - 2y + 2z = 7\)</span> son paralelos distintos o coincidentes.</p>
 </blockquote>
@@ -1050,8 +1062,8 @@ window.Quarto = {
 </figure>
 </div>
 </section>
-<section id="medio-1.-el-plano-que-pasa-por-tres-puntos" class="level3" data-number="71.2.3">
-<h3 data-number="71.2.3" class="anchored" data-anchor-id="medio-1.-el-plano-que-pasa-por-tres-puntos"><span class="header-section-number">71.2.3</span> Medio 1. El plano que pasa por tres puntos</h3>
+<section id="medio-1.-el-plano-que-pasa-por-tres-puntos" class="level3" data-number="73.2.3">
+<h3 data-number="73.2.3" class="anchored" data-anchor-id="medio-1.-el-plano-que-pasa-por-tres-puntos"><span class="header-section-number">73.2.3</span> Medio 1. El plano que pasa por tres puntos</h3>
 <blockquote class="blockquote">
 <p>Encuentre una ecuación vectorial y una ecuación general del plano que pasa por <span class="math inline">\(P = (1, 0, 0)\)</span>, <span class="math inline">\(Q = (0, 1, 0)\)</span> y <span class="math inline">\(R = (0, 0, 1)\)</span>.</p>
 </blockquote>
@@ -1130,8 +1142,8 @@ window.Quarto = {
 </figure>
 </div>
 </section>
-<section id="medio-2.-distancia-de-un-punto-a-un-plano" class="level3" data-number="71.2.4">
-<h3 data-number="71.2.4" class="anchored" data-anchor-id="medio-2.-distancia-de-un-punto-a-un-plano"><span class="header-section-number">71.2.4</span> Medio 2. Distancia de un punto a un plano</h3>
+<section id="medio-2.-distancia-de-un-punto-a-un-plano" class="level3" data-number="73.2.4">
+<h3 data-number="73.2.4" class="anchored" data-anchor-id="medio-2.-distancia-de-un-punto-a-un-plano"><span class="header-section-number">73.2.4</span> Medio 2. Distancia de un punto a un plano</h3>
 <blockquote class="blockquote">
 <p>Calcule la distancia de <span class="math inline">\(P = (1, -2, 4)\)</span> al plano <span class="math inline">\(2x + 2y - z + 3 = 0\)</span>.</p>
 </blockquote>
@@ -1217,8 +1229,8 @@ Nota
 </div>
 </div>
 </section>
-<section id="avanzado-1.-la-recta-de-intersección-de-dos-planos" class="level3" data-number="71.2.5">
-<h3 data-number="71.2.5" class="anchored" data-anchor-id="avanzado-1.-la-recta-de-intersección-de-dos-planos"><span class="header-section-number">71.2.5</span> Avanzado 1. La recta de intersección de dos planos</h3>
+<section id="avanzado-1.-la-recta-de-intersección-de-dos-planos" class="level3" data-number="73.2.5">
+<h3 data-number="73.2.5" class="anchored" data-anchor-id="avanzado-1.-la-recta-de-intersección-de-dos-planos"><span class="header-section-number">73.2.5</span> Avanzado 1. La recta de intersección de dos planos</h3>
 <blockquote class="blockquote">
 <p>Encuentre la recta de intersección de <span class="math inline">\(x + y + z = 2\)</span> y <span class="math inline">\(2x - y + z = 1\)</span>.</p>
 </blockquote>
@@ -1292,8 +1304,8 @@ x + y = 2 \\
 </div>
 </div>
 </section>
-<section id="avanzado-2.-el-ángulo-entre-dos-planos-que-no-se-pueden-despejar-en-z" class="level3" data-number="71.2.6">
-<h3 data-number="71.2.6" class="anchored" data-anchor-id="avanzado-2.-el-ángulo-entre-dos-planos-que-no-se-pueden-despejar-en-z"><span class="header-section-number">71.2.6</span> Avanzado 2. El ángulo entre dos planos que no se pueden despejar en <span class="math inline">\(z\)</span></h3>
+<section id="avanzado-2.-el-ángulo-entre-dos-planos-que-no-se-pueden-despejar-en-z" class="level3" data-number="73.2.6">
+<h3 data-number="73.2.6" class="anchored" data-anchor-id="avanzado-2.-el-ángulo-entre-dos-planos-que-no-se-pueden-despejar-en-z"><span class="header-section-number">73.2.6</span> Avanzado 2. El ángulo entre dos planos que no se pueden despejar en <span class="math inline">\(z\)</span></h3>
 <blockquote class="blockquote">
 <p>Determine el ángulo agudo entre los planos <span class="math inline">\(x + y = 0\)</span> y <span class="math inline">\(y + z = 0\)</span>.</p>
 </blockquote>
@@ -1378,11 +1390,11 @@ x + y = 2 \\
 <p>Con la forma paramétrica podemos graficar <strong>cualquier</strong> plano, incluso los verticales, como <span class="math inline">\(x = 0\)</span> o <span class="math inline">\(x + y = 3\)</span> de la lista de ejercicios.</p>
 </section>
 </section>
-<section id="ejercicios" class="level2" data-number="71.3">
-<h2 data-number="71.3" class="anchored" data-anchor-id="ejercicios"><span class="header-section-number">71.3</span> Ejercicios</h2>
+<section id="ejercicios" class="level2" data-number="73.3">
+<h2 data-number="73.3" class="anchored" data-anchor-id="ejercicios"><span class="header-section-number">73.3</span> Ejercicios</h2>
 <p>Resuelve los ejercicios en los editores interactivos. Recuerda que lo que escribas <strong>no se guarda</strong> al recargar la página. Las gráficas 3D pueden tardar unos segundos en aparecer. Cada editor incluye la función <code>plano_z()</code> de este capítulo.</p>
-<section id="ejercicio-1.-representar-un-plano-básico" class="level3" data-number="71.3.1">
-<h3 data-number="71.3.1" class="anchored" data-anchor-id="ejercicio-1.-representar-un-plano-básico"><span class="header-section-number">71.3.1</span> Ejercicio 1. Representar un plano (básico)</h3>
+<section id="ejercicio-1.-representar-un-plano-básico" class="level3" data-number="73.3.1">
+<h3 data-number="73.3.1" class="anchored" data-anchor-id="ejercicio-1.-representar-un-plano-básico"><span class="header-section-number">73.3.1</span> Ejercicio 1. Representar un plano (básico)</h3>
 <blockquote class="blockquote">
 <p>Lista de la Unidad 2, ejercicio 6: represente gráficamente el plano <span class="math inline">\(z - y - 1 = 0\)</span>.</p>
 </blockquote>
@@ -1460,8 +1472,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiZ2VvMSJ9LCJjb2RlIjoi
 </div>
 </div>
 </section>
-<section id="ejercicio-2.-distancia-entre-planos-paralelos-básico" class="level3" data-number="71.3.2">
-<h3 data-number="71.3.2" class="anchored" data-anchor-id="ejercicio-2.-distancia-entre-planos-paralelos-básico"><span class="header-section-number">71.3.2</span> Ejercicio 2. Distancia entre planos paralelos (básico)</h3>
+<section id="ejercicio-2.-distancia-entre-planos-paralelos-básico" class="level3" data-number="73.3.2">
+<h3 data-number="73.3.2" class="anchored" data-anchor-id="ejercicio-2.-distancia-entre-planos-paralelos-básico"><span class="header-section-number">73.3.2</span> Ejercicio 2. Distancia entre planos paralelos (básico)</h3>
 <blockquote class="blockquote">
 <p>Lista de la Unidad 2, ejercicio 31: calcule la distancia entre los planos <span class="math inline">\(x - y + z = 1\)</span> y <span class="math inline">\(x - y + z = 3\)</span>.</p>
 </blockquote>
@@ -1543,8 +1555,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiZ2VvMiJ9LCJjb2RlIjoi
 </div>
 </div>
 </section>
-<section id="ejercicio-3.-el-plano-que-pasa-por-tres-puntos-medio" class="level3" data-number="71.3.3">
-<h3 data-number="71.3.3" class="anchored" data-anchor-id="ejercicio-3.-el-plano-que-pasa-por-tres-puntos-medio"><span class="header-section-number">71.3.3</span> Ejercicio 3. El plano que pasa por tres puntos (medio)</h3>
+<section id="ejercicio-3.-el-plano-que-pasa-por-tres-puntos-medio" class="level3" data-number="73.3.3">
+<h3 data-number="73.3.3" class="anchored" data-anchor-id="ejercicio-3.-el-plano-que-pasa-por-tres-puntos-medio"><span class="header-section-number">73.3.3</span> Ejercicio 3. El plano que pasa por tres puntos (medio)</h3>
 <blockquote class="blockquote">
 <p>Lista de la Unidad 2, ejercicio 7: determine la ecuación cartesiana del plano que pasa por <span class="math inline">\(P = (-1, 0, 1)\)</span>, <span class="math inline">\(Q = (0, 1, 1)\)</span> y <span class="math inline">\(R = (3, -1, 2)\)</span>.</p>
 </blockquote>
@@ -1629,8 +1641,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiZ2VvMyJ9LCJjb2RlIjoi
 </div>
 </div>
 </section>
-<section id="ejercicio-4.-paralelos-u-ortogonales-medio" class="level3" data-number="71.3.4">
-<h3 data-number="71.3.4" class="anchored" data-anchor-id="ejercicio-4.-paralelos-u-ortogonales-medio"><span class="header-section-number">71.3.4</span> Ejercicio 4. ¿Paralelos u ortogonales? (medio)</h3>
+<section id="ejercicio-4.-paralelos-u-ortogonales-medio" class="level3" data-number="73.3.4">
+<h3 data-number="73.3.4" class="anchored" data-anchor-id="ejercicio-4.-paralelos-u-ortogonales-medio"><span class="header-section-number">73.3.4</span> Ejercicio 4. ¿Paralelos u ortogonales? (medio)</h3>
 <blockquote class="blockquote">
 <p>Lista de la Unidad 2, ejercicio 22: determine cuáles de los planos <span class="math inline">\(\pi_1: 2x - y + z = 1\)</span>, <span class="math inline">\(\pi_2: 2y + z = 2\)</span>, <span class="math inline">\(\pi_3: x = 1\)</span> y <span class="math inline">\(\pi_4: -2x + y - 2z = 0\)</span> son paralelos y cuáles son ortogonales.</p>
 </blockquote>
@@ -1700,8 +1712,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiZ2VvNCJ9LCJjb2RlIjoi
 </div>
 </div>
 </section>
-<section id="ejercicio-5.-intersección-de-una-recta-con-un-plano-avanzado" class="level3" data-number="71.3.5">
-<h3 data-number="71.3.5" class="anchored" data-anchor-id="ejercicio-5.-intersección-de-una-recta-con-un-plano-avanzado"><span class="header-section-number">71.3.5</span> Ejercicio 5. Intersección de una recta con un plano (avanzado)</h3>
+<section id="ejercicio-5.-intersección-de-una-recta-con-un-plano-avanzado" class="level3" data-number="73.3.5">
+<h3 data-number="73.3.5" class="anchored" data-anchor-id="ejercicio-5.-intersección-de-una-recta-con-un-plano-avanzado"><span class="header-section-number">73.3.5</span> Ejercicio 5. Intersección de una recta con un plano (avanzado)</h3>
 <blockquote class="blockquote">
 <p>Lista de la Unidad 2, ejercicio 24 c): determine la intersección de la recta <span class="math inline">\(\ell: x = 2 - t,\ y = 1 + t,\ z = t\)</span> con el plano <span class="math inline">\(\pi_2: 5x + 5z = 2y\)</span>.</p>
 </blockquote>
@@ -1791,8 +1803,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiZ2VvNSJ9LCJjb2RlIjoi
 </div>
 </section>
 </section>
-<section id="reto-final-cuatro-planos-y-una-recta" class="level2" data-number="71.4">
-<h2 data-number="71.4" class="anchored" data-anchor-id="reto-final-cuatro-planos-y-una-recta"><span class="header-section-number">71.4</span> Reto final: cuatro planos y una recta</h2>
+<section id="reto-final-cuatro-planos-y-una-recta" class="level2" data-number="73.4">
+<h2 data-number="73.4" class="anchored" data-anchor-id="reto-final-cuatro-planos-y-una-recta"><span class="header-section-number">73.4</span> Reto final: cuatro planos y una recta</h2>
 <blockquote class="blockquote">
 <p>Lista de la Unidad 2, ejercicio 26: determine la intersección de los planos <span class="math display">\[\pi_1: 2x - y + z = 5, \quad \pi_2: x - y + z = 2, \quad \pi_3: 2x + y - z = 7, \quad \pi_4: x + y - z = 4.\]</span></p>
 </blockquote>
@@ -1887,8 +1899,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoicmV0b19nZW8ifSwiY29k
 </div>
 </div>
 </section>
-<section id="resumen" class="level2" data-number="71.5">
-<h2 data-number="71.5" class="anchored" data-anchor-id="resumen"><span class="header-section-number">71.5</span> Resumen</h2>
+<section id="resumen" class="level2" data-number="73.5">
+<h2 data-number="73.5" class="anchored" data-anchor-id="resumen"><span class="header-section-number">73.5</span> Resumen</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1928,8 +1940,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoicmV0b19nZW8ifSwiY29k
 </tbody>
 </table>
 </section>
-<section id="referencias" class="level2" data-number="71.6">
-<h2 data-number="71.6" class="anchored" data-anchor-id="referencias"><span class="header-section-number">71.6</span> Referencias</h2>
+<section id="referencias" class="level2" data-number="73.6">
+<h2 data-number="73.6" class="anchored" data-anchor-id="referencias"><span class="header-section-number">73.6</span> Referencias</h2>
 <ul>
 <li><a href="https://numpy.org/doc/stable/reference/generated/numpy.cross.html">NumPy: <code>numpy.cross</code></a></li>
 <li><a href="https://numpy.org/doc/stable/reference/routines.linalg.html">NumPy: álgebra lineal (<code>numpy.linalg</code>)</a></li>
@@ -2410,12 +2422,12 @@ window._ojs.runtime.interpretFromScriptTags();
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./python_visualizacion_plotly.html" class="pagination-link" aria-label="Varias gráficas en una figura y gráficas interactivas con Plotly">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">70</span>&nbsp; <span class="chapter-title">Varias gráficas en una figura y gráficas interactivas con Plotly</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">72</span>&nbsp; <span class="chapter-title">Varias gráficas en una figura y gráficas interactivas con Plotly</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./python_proyecto_integrador.html" class="pagination-link" aria-label="**🧩 Proyecto integrador: atlas de cónicas rotadas**">
-        <span class="nav-page-text"><span class="chapter-number">72</span>&nbsp; <span class="chapter-title"><strong>🧩 Proyecto integrador: atlas de cónicas rotadas</strong></span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">74</span>&nbsp; <span class="chapter-title"><strong>🧩 Proyecto integrador: atlas de cónicas rotadas</strong></span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -329,12 +329,20 @@ En la *f-string*, lo que está entre llaves `{ }` se reemplaza por su valor, y l
 
 Gracias a esos anchos fijos, los resultados quedan alineados como una tabla. Además, `.2f` hace que todos los números tengan dos decimales (`1.00` en lugar de `1.0`) y redondea los que tienen más: un error de redondeo como `0.9999999999999999` se mostraría como `1.00`.
 
-| Determinante | Significado |
-|------------------------------------|------------------------------------|
-| $\lvert\det M\rvert$ | Factor por el que se multiplica el área. |
-| $\det M = 1$ | Conserva el área y la orientación (como las rotaciones y las cizallas). |
-| $\det M < 0$ | **Invierte la orientación**: el triángulo queda "volteado", como las reflexiones. |
-| $\det M = 0$ | Aplasta la figura sobre una recta o un punto. |
+El determinante nos da **dos** datos a la vez:
+
+- Su **valor absoluto** $\lvert\det M\rvert$ es el factor por el que se multiplica el **área**.
+- Su **signo** dice si se conserva la **orientación** (positivo) o si se invierte (negativo): la figura queda "volteada", como en un espejo.
+
+| Determinante | Área | Orientación | Ejemplo |
+|----|----|----|----|
+| $\det M = 1$ | Se conserva | Se conserva | Rotaciones y cizallas. |
+| $\det M > 0$ | Se multiplica por $\det M$ | Se conserva | Escala $(1.5, 0.5)$: el área se multiplica por $0.75$. |
+| $\det M = -1$ | Se conserva | **Se invierte** | Reflexiones en el eje $y$ y en la recta $y = x$. |
+| $\det M < 0$ | Se multiplica por $\lvert\det M\rvert$ | **Se invierte** | $\begin{pmatrix} -2 & 0 \\ 0 & 1 \end{pmatrix}$ refleja **y** duplica el área. |
+| $\det M = 0$ | Se vuelve $0$ | — | Aplasta la figura sobre una recta o un punto. |
+
+Es decir, $\det M = -1$ es el caso particular de $\det M < 0$ en el que el área **no cambia**, igual que $\det M = 1$ lo es de $\det M > 0$. Por ejemplo, $\det M = -1$ y $\det M = -2$ voltean el triángulo, pero solo el segundo duplica su área.
 
 ## Traslaciones y coordenadas homogéneas
 
@@ -490,6 +498,23 @@ def rot_y(t):
 def rot_z(t):
     return np.array([[np.cos(t), -np.sin(t), 0], [np.sin(t), np.cos(t), 0], [0, 0, 1]])
 ```
+
+::: {.callout-tip icon="false"}
+## 💡 La coordenada del eje de giro no cambia
+
+Fíjate en la fila y la columna que tienen un $1$ y ceros: corresponden al **eje de giro**. En $R_z$ es la tercera, así que
+
+$$R_z(\theta) \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} x\cos\theta - y\sin\theta \\ x\sin\theta + y\cos\theta \\ z \end{pmatrix}$$
+
+$x$ y $y$ giran **igual que en 2D** (la esquina superior izquierda de $R_z$ es la matriz de rotación de $2 \times 2$), pero $z$ **se queda igual**. Es como una puerta que gira sobre sus bisagras: cada punto da vueltas a su **misma altura**.
+
+```{python}
+P = np.array([1, 0, 5])
+print(np.round(rot_z(np.pi / 2) @ P, 10))   # (1, 0, 5) → (0, 1, 5): la z sigue siendo 5
+```
+
+Lo mismo pasa con los otros ejes: $R_x$ deja fija la $x$ y $R_y$ deja fija la $y$. Lo verás en la animación del cubo: al girar alrededor del eje $z$, ningún vértice sube ni baja.
+:::
 
 ### Un cubo que gira
 
