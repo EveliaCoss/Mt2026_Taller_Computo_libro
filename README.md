@@ -1,5 +1,7 @@
 # **Taller de Cómputo**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24961126.svg)](https://doi.org/10.5281/zenodo.24961126)
+
 - **Duración:** 01 de septiembre, 2026 - 27 de noviembre, 2026 (13 semanas)
 - **Semestre:** 1ero
 - **Periodo:** 2027-1
